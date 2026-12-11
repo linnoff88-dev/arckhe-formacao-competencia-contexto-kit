@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit Contexto Enxuto — ARCKHÉ AI</title>
+<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-formacao-competencia-contexto-kit/capa/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
+.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
+.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
+.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
+.nav a:hover{border-color:#6C67BD;color:#6C67BD}
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
+.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
+.wrap p{margin:.8rem 0}
+.wrap strong{color:#AA85B1}
+.wrap a{color:#697B93}
+.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
+.wrap li{margin:.4rem 0}
+pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
+code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
+td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
+img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
+.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
+.rodape a{color:#697B93}
+</style>
+</head>
+<body>
+<div class="hero"><h1>Kit Contexto Enxuto</h1><p>Kit do curso Contexto: o que o agente lê (Formação Competência com Agentes · curso 2 de 15, ARCKHÉ AI, conteúdo aberto e gratuito).</p></div>
+<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-formacao-competencia-contexto-kit/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-formacao-competencia-contexto-kit/guia/">Guia</a></div>
+<div class="wrap">
+<h1>Kit Contexto Enxuto</h1>
+<p>Kit do curso <strong>Contexto: o que o agente lê</strong> (Formação Competência com Agentes · curso 2 de 15, ARCKHÉ AI, conteúdo aberto e gratuito).</p>
+<p>Um projeto de exemplo (<code>loja/</code>, a loja online de uma padaria) que começa com um CLAUDE.md inchado, e as ferramentas para medir e enxugar o que o Claude Code lê. Python 3 puro (3.8 ou mais novo), sem dependências, sem chave de API. Nada aqui grava no seu <code>~/.claude</code>. Só o <code>garimpo.py</code> lê de lá (as suas conversas antigas), e só quando você roda sem <code>--raiz</code>.</p>
+<h2>Uma tag por aula</h2>
+<table>
+<tr><th>tag</th><th>o que muda no kit</th></tr>
+<tr><th>`aula1`</th><th>a loja com o CLAUDE.md inchado + `ferramentas/medir.py` (o que entra sempre × sob demanda) e `ferramentas/conferir_claudemd.py` (os suspeitos)</th></tr>
+<tr><th>`aula2`</th><th>CLAUDE.md raiz enxuto, regras de API, testes e docs em `.claude/rules/`</th></tr>
+<tr><th>`aula3`</th><th>CLAUDE.md da pasta `api/`, `.claude/settings.json` que nega a leitura do `.env`</th></tr>
+<tr><th>`aula4`</th><th>`ferramentas/garimpo.py` (busca em conversas antigas) + `conversas-exemplo/` + a decisão garimpada virando rule</th></tr>
+<tr><th>`aula5`</th><th>subagentes `revisor` e `simplificador` em `.claude/agents/` + `ferramentas/conferir_agentes.py` + `prompts/subagentes.md`</th></tr>
+<tr><th>`aula6`</th><th>`ferramentas/inventario.py`, `prompts/cartoes.md` e o bug do frete corrigido</th></tr>
+<tr><th>`aula7`</th><th>memória mínima: `.memory/` + hook `SessionStart`/`PreCompact` que injeta o `PRIME.md`</th></tr>
+</table>
+<pre>
+git clone https://github.com/linnoff88-dev/arckhe-formacao-competencia-contexto-kit ~/formacao-competencia-contexto-kit
+cd ~/formacao-competencia-contexto-kit &amp;&amp; git checkout -q aula1
+python3 ferramentas/medir.py loja
+</pre>
+<h2>O processo, do início ao fim</h2>
+<p>1. 🧠 Você clona o kit e vai para a tag da aula (<code>git checkout -q aulaN</code>).</p>
+<p>2. ⚙️ <code>python3 ferramentas/medir.py loja</code> mostra o que entra sempre e o que entra sob demanda.</p>
+<p>3. ⚙️ <code>python3 ferramentas/conferir_claudemd.py loja/CLAUDE.md</code> aponta os suspeitos do CLAUDE.md.</p>
+<p>4. 🧠 Você corta, move para rules e confere de novo (aulas 2 e 3).</p>
+<p>5. ⚙️ <code>python3 ferramentas/garimpo.py buscar "termo"</code> acha decisões em conversas antigas (aula 4).</p>
+<p>6. 🧠 Você delega a subagentes com os prompts de <code>prompts/</code> (aulas 5 e 6), dentro do Claude Code.</p>
+<p>7. ⚙️ <code>python3 ferramentas/inventario.py loja</code> gera o esqueleto do inventário (aula 6).</p>
+<p>8. ⚙️ O hook <code>loja/.claude/hooks/prime.py</code> injeta a memória mínima em toda sessão (aula 7).</p>
+<p>Os testes da loja: <code>cd loja && python3 -m unittest</code> (até a tag <code>aula5</code>, um teste falha de propósito: é o bug que a aula 6 resolve).</p>
+</div>
+<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-formacao-competencia-contexto-kit">arckhe-formacao-competencia-contexto-kit</a></div>
+</body>
+</html>

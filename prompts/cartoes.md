@@ -3,7 +3,7 @@
 Regra de todos: diga ONDE olhar antes de dizer O QUE fazer. Troque o que está entre [colchetes].
 
 ## Inventário (uma vez, ao chegar num projeto)
-Rodei `python3 ~/formacao-competencia-contexto-kit/ferramentas/inventario.py . > INVENTARIO.md`. Use um subagente Explore por pasta de primeiro nível para completar o INVENTARIO.md:
+Rodei `python3 ~/arckhe-formacao-competencia-contexto-kit/ferramentas/inventario.py . > INVENTARIO.md`. Use um subagente Explore por pasta de primeiro nível para completar o INVENTARIO.md:
 o que cada pasta faz em uma frase, código morto, bugs conhecidos, testes que falham e uma lista curta dos arquivos que eu mais vou editar.
 Curto e em português simples. Não mude nenhum outro arquivo.
 

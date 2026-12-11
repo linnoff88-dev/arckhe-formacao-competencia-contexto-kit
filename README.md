@@ -1,6 +1,9 @@
 # Kit Contexto Enxuto
 
-Kit do curso **Contexto: o que o agente lê** (Formação Competência com Agentes · curso 2 de 15, INEMA.CLUB, conteúdo aberto e gratuito).
+![ARCKHÉ AI](capa/capa.png)
+
+
+Kit do curso **Contexto: o que o agente lê** (Formação Competência com Agentes · curso 2 de 15, ARCKHÉ AI, conteúdo aberto e gratuito).
 
 Um projeto de exemplo (`loja/`, a loja online de uma padaria) que começa com um CLAUDE.md inchado, e as ferramentas para medir e enxugar o que o Claude Code lê. Python 3 puro (3.8 ou mais novo), sem dependências, sem chave de API. Nada aqui grava no seu `~/.claude`. Só o `garimpo.py` lê de lá (as suas conversas antigas), e só quando você roda sem `--raiz`.
 
@@ -17,7 +20,7 @@ Um projeto de exemplo (`loja/`, a loja online de uma padaria) que começa com um
 | `aula7` | memória mínima: `.memory/` + hook `SessionStart`/`PreCompact` que injeta o `PRIME.md` |
 
 ```bash
-git clone https://github.com/inematds/formacao-competencia-contexto-kit ~/formacao-competencia-contexto-kit
+git clone https://github.com/linnoff88-dev/arckhe-formacao-competencia-contexto-kit ~/formacao-competencia-contexto-kit
 cd ~/formacao-competencia-contexto-kit && git checkout -q aula1
 python3 ferramentas/medir.py loja
 ```
